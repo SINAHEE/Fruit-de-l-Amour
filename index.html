@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fruit de l’Amour — 사랑의 열매</title>
+<meta name="claude:search" content="마녀가 솥에 과일을 끓여 빚어낸 캐릭터들을 하루짜리 연인 상품처럼 소개하는 가상의 캐릭터 합작 홈페이지. 초대장 봉인을 뜯고 입장해 마녀의 솥으로 캐릭터를 뽑고, 과일 상점에서 검색·필터로 캐릭터를 고르고, 쇼핑백에 담고, 쌍둥이 비교 슬라이더와 제작자 잼병 선반을 둘러본다. 빈티지 프랑스 부티크 느낌의 종이·와인·올리브·금색 디자인.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Noto+Serif+KR:wght@400;600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 마녀가 운영하는 비밀 부티크 — 우아하고 장난스러운 사치품
+   IDEA: 초대받은 VIP만 들어가는 과일 연인 메종의 카탈로그
+   PICTURE: 금테 아치 창 속에서 바뀌는 포트레이트, 끓어오르는 마녀의 솥, 잼병 선반
+   COLOUR and TYPE: 종이 #f7f0e2 · 와인 #792e43 · 올리브 #536344 · 금 #b29a70 / Cormorant Garamond + Noto Serif KR + DM Sans
+   LAYOUT: 초대장 → 리본 → 헤더 → 히어로 → 레시피(솥) → 상점 → 페어링 → 제작자 선반 → 다이어리 → 푸터, 폰은 하단 탭바 */
+:root{color-scheme:light dark;--paper:light-dark(#f7f0e2,#1d1415);--paper2:light-dark(#eee4d0,#271b1c);--card:light-dark(#fff8e8,#2c1f20);--ink:light-dark(#44372e,#f0e3cd);--soft:light-dark(#7a6a57,#bfa98c);--wine:light-dark(#792e43,#d97f96);--green:light-dark(#536344,#a6b88f);--gold:#b29a70;--wineBg:#792e43}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans","Noto Serif KR",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-weight:600}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+small,.eb{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.rvon .rv{opacity:0;translate:0 28px;transition:opacity .8s,translate .8s}.rvon .rv.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;translate:0 0}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at center,#8a3a50,#3a1520 75%);padding:20px;transition:opacity .8s .5s,visibility 0s 1.3s}
+#gate.open{opacity:0;visibility:hidden}
+.inv{position:relative;width:min(420px,100%);background:#f7f0e2;color:#44372e;padding:44px 30px 70px;text-align:center;border:1px solid #b29a70;outline:6px double #b29a70;outline-offset:-14px;transition:transform 1s cubic-bezier(.6,0,.3,1)}
+#gate.open .inv{transform:translateY(-40px) rotateX(18deg) scale(.92)}
+.inv small{color:#792e43}.inv h2{font-size:44px;line-height:1;color:#792e43;margin:16px 0 10px;font-style:italic}
+.inv p{font:15px/1.9 "Noto Serif KR",serif}
+.wax{position:absolute;left:50%;bottom:-46px;translate:-50% 0;width:104px;height:104px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b0485f,#792e43 55%,#4d1626);color:#f7e9d4;font:italic 600 18px/1.05 "Cormorant Garamond",serif;box-shadow:0 8px 18px #0006,inset 0 -4px 8px #0004;animation:throb 1.8s ease-in-out infinite}
+.wax::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed #f7e9d488}
+@keyframes throb{50%{scale:1.06}}
+#gate.open .wax{animation:crack .7s forwards}
+@keyframes crack{40%{scale:1.2;rotate:-8deg}100%{scale:0;rotate:40deg;opacity:0}}
+.tap{position:absolute;left:0;right:0;bottom:-92px;color:#f7e9d4cc;font-size:13px;letter-spacing:.12em}
+</style>
+<div id="gate" role="dialog" aria-label="입장">
+  <div class="inv">
+    <small>Private invitation · N° 2026</small>
+    <h2>Fruit de l’Amour</h2>
+    <p>귀하를 마녀의 메종에 초대합니다.<br>오늘 밤, 가장 잘 익은 사랑을 고르세요.</p>
+    <button class="wax" id="wax">break<br>the seal</button>
+    <div class="tap">봉인을 눌러 입장하세요</div>
+  </div>
+</div>
+
+<style>
+.marq{background:var(--wineBg);color:#fff4e4;overflow:hidden;white-space:nowrap;font-size:11px;letter-spacing:.2em;padding:9px 0}
+.marq div{display:inline-block;animation:mq 28s linear infinite;padding-left:100%}
+.marq.g{background:#536344;font-size:12px;padding:14px 0}.marq.g div{animation-duration:36s;animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-100%)}}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid #b29a7066;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(4vw,16px)}
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0)*100%);background:var(--wine)}
+.logo{font:italic 600 28px "Cormorant Garamond",Georgia,serif;color:var(--wine);white-space:nowrap}
+nav.top{display:flex;gap:6px;font-size:13px}
+nav.top a{padding:8px 12px;border-radius:99px;transition:.25s}nav.top a:hover,nav.top a.on{background:var(--wineBg);color:#fff4e4}
+.bagbtn{border:1px solid var(--wine);background:none;color:var(--wine);padding:9px 16px;white-space:nowrap;min-height:44px}
+.bagbtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--wineBg);color:#fff;font-size:12px;margin-left:4px}
+.bump{animation:bump .5s}@keyframes bump{40%{scale:1.35}}
+@media(max-width:860px){nav.top{display:none}.logo{font-size:24px}}
+</style>
+<div class="marq" aria-hidden="true"><div>FRESHLY BREWED ✦ PERFECTLY RIPE ✦ BY INVITATION ONLY ✦ LOVE LASTS 24 HOURS ✦ HANDCRAFTED BY MAGIC ✦ 28 COMPANIONS ✦ 16 CREATORS ✦</div></div>
+<header>
+  <a class="logo" href="#home">Fruit de l’Amour</a>
+  <nav class="top" id="topnav"><a href="#home">Maison</a><a href="#recipe">Recipe</a><a href="#shop">Fruit Shop</a><a href="#pairing">Pairing</a><a href="#makers">Makers</a><a href="#diary">Diary</a></nav>
+  <button class="bagbtn" id="bagbtn">♡ Bag <b id="bagn">0</b></button>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:clamp(40px,6vw,80px) max(7vw,16px);background:radial-gradient(ellipse at 78% 45%,light-dark(#ead9bb,#3a2526),transparent 62%);border-bottom:1px solid var(--gold);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(72px,10vw,150px);line-height:.78;color:var(--wine);letter-spacing:-.05em;margin:26px 0}
+.hero h1 i{font-weight:500}
+.hero p{font:17px/2 "Noto Serif KR",serif;margin-bottom:28px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--wineBg);color:#fff5e6;padding:15px 26px;border:0;letter-spacing:.1em;font-size:13px;min-height:48px;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff5 50%,transparent 70%);translate:-100% 0;animation:shine 3.5s infinite}
+@keyframes shine{40%,100%{translate:100% 0}}
+.ghost{display:inline-flex;align-items:center;border:1px solid var(--wine);color:var(--wine);padding:14px 22px;font-size:13px;letter-spacing:.1em;min-height:48px;margin-left:8px}
+.nums{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.nums b{display:block;font:600 44px/1 "Cormorant Garamond",serif;color:var(--wine)}
+.nums span{font-size:12px;color:var(--soft)}
+.arch{position:relative;justify-self:center;width:min(400px,100%);aspect-ratio:3/4}
+.arch .win{position:absolute;inset:0;border-radius:50% 50% 6px 6px/36% 36% 6px 6px;overflow:hidden;background:var(--paper2);border:1px solid var(--gold);box-shadow:0 24px 40px #4a2a2033}
+.arch .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;opacity:0;scale:1.08;transition:opacity 1.2s,scale 6s linear}
+.arch .win img.on{opacity:1;scale:1}
+.arch::before{content:"";position:absolute;inset:-14px;border:1px solid var(--gold);border-radius:50% 50% 8px 8px/36% 36% 8px 8px;pointer-events:none}
+.cap{position:absolute;left:50%;bottom:-18px;translate:-50% 0;background:var(--card);border:1px solid var(--gold);padding:8px 18px;white-space:nowrap;text-align:center;z-index:3;transition:opacity .4s}
+.cap b{display:block;font:italic 600 24px/1.1 "Cormorant Garamond",serif;color:var(--wine)}
+.cap span{font-size:12px;color:var(--soft)}
+.seal{position:absolute;right:-30px;top:-20px;width:128px;height:128px;z-index:4}
+.seal svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.seal i{position:absolute;inset:30%;border-radius:50%;background:var(--wineBg);display:grid;place-items:center;color:#f7e9d4;font:italic 28px Georgia;border:3px double #f7e9d4}
+@keyframes spin{to{rotate:360deg}}
+.float{position:absolute;width:60px;pointer-events:none;opacity:.85;animation:drift 9s ease-in-out infinite}
+@media(max-width:860px){.float{display:none}}
+@keyframes drift{50%{translate:0 -24px;rotate:12deg}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.nums{justify-content:center}.arch{width:min(320px,82vw);margin-top:20px}.seal{width:96px;height:96px;right:-18px}.ghost{margin:10px 0 0}}
+</style>
+<section class="hero" id="home">
+  <div class="rv">
+    <small>Maison de fruits · Private collection 2026</small>
+    <h1>Fruit de<br><i>l’Amour.</i></h1>
+    <p>사랑에도 제철이 있습니다.<br>정성껏 끓이고, 아름답게 빚어낸 당신만의 연인.</p>
+    <a class="cta" href="#shop">PICK YOUR FRUIT ↗</a><a class="ghost" href="#recipe">마녀의 솥 돌리기</a>
+    <div class="nums"><div><b data-n="28">0</b><span>companions</span></div><div><b data-n="16">0</b><span>creators</span></div><div><b data-n="24">0</b><span>hours of love</span></div></div>
+  </div>
+  <div class="arch rv">
+    <div class="win" id="heroWin"></div>
+    <div class="seal"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="var(--card)" stroke="#b29a70"/><text font-size="10.5" letter-spacing="3" fill="#792e43" font-family="DM Sans"><textPath href="#cp">WITCH’S SELECTION ✦ BY INVITATION ONLY ✦</textPath></text></svg><i>♡</i></div>
+    <div class="cap" id="heroCap"></div>
+  </div>
+  <div id="floats" aria-hidden="true"></div>
+</section>
+<div class="marq g" aria-hidden="true"><div>✦ HANDCRAFTED BY MAGIC · LOVE LASTS 24 HOURS · 상품의 변심은 보장하지 않습니다 · FRESHNESS GUARANTEED · ✦ HANDCRAFTED BY MAGIC · LOVE LASTS 24 HOURS</div></div>
+
+<style>
+section.sec{padding:clamp(56px,8vw,100px) max(5vw,16px)}
+.head{text-align:center;margin-bottom:36px}
+.head small{color:var(--wine)}
+.head h2{font-size:clamp(46px,7vw,86px);line-height:1.05;color:var(--wine)}
+.head p{margin-top:8px;color:var(--soft)}
+.recipe{background:var(--paper2)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center;max-width:1180px;margin:0 auto}
+.story h2{font-size:clamp(48px,6vw,68px);line-height:1.05;color:var(--green)}
+.story p{font:16px/2 "Noto Serif KR",serif;margin:14px 0}
+.story .note{border:4px double var(--gold);padding:22px;text-align:center;background:var(--card);rotate:-1.5deg;margin-top:24px}
+.story .note h3{font-size:28px;color:var(--wine);font-style:italic}
+.story .note p{font-size:14px;margin:6px 0 0}
+.pot{background:var(--card);border:1px solid var(--gold);padding:24px;text-align:center;position:relative}
+.pot h3{font-size:34px;color:var(--wine);font-style:italic;line-height:1.1}
+.pot>p{font-size:14px;color:var(--soft);margin:4px 0 10px}
+.caul{position:relative;width:min(300px,80%);margin:0 auto;aspect-ratio:1.15}
+.caul svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bub{animation:bub 2.2s ease-in infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bub{0%{translate:0 0;opacity:0;scale:.5}20%{opacity:1}100%{translate:0 -70px;opacity:0;scale:1.3}}
+.brew .bub{animation-duration:.6s}
+.brew .liq{animation:glow .6s infinite alternate}
+@keyframes glow{to{filter:brightness(1.5) saturate(1.4)}}
+.steam{animation:steam 4s ease-in-out infinite;opacity:.5}
+@keyframes steam{50%{translate:6px -10px;opacity:.15}}
+.drop{position:absolute;left:50%;top:-10%;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:1.5px solid #69553c;animation:fall .9s cubic-bezier(.5,0,.8,.6) forwards;z-index:2}
+@keyframes fall{to{top:42%;scale:.4;opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:132px;overflow-y:auto;padding:4px;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #b29a7099;background:transparent;padding:6px 12px 6px 8px;font-size:13px;min-height:36px;border-radius:99px;transition:.2s}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c);border:1px solid #69553c66}
+.chip[aria-pressed=true]{background:var(--wineBg);color:#fff;border-color:var(--wineBg)}
+.picked{font-size:13px;color:var(--soft);min-height:22px}
+.stir{margin-top:8px}
+.res{margin-top:18px;display:none;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;text-align:left;border-top:1px dashed var(--gold);padding-top:18px;animation:pop .6s}
+.res.on{display:grid}
+@keyframes pop{from{opacity:0;scale:.9}}
+.res .portrait{width:110px}
+.res h4{margin:0;font:italic 600 30px/1.1 "Cormorant Garamond","Noto Serif KR",serif;color:var(--wine)}
+.res p{font-size:14px;margin:4px 0 10px}
+.res button{border:1px solid var(--wine);background:none;color:var(--wine);padding:8px 14px;font-size:13px;min-height:40px}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec recipe" id="recipe">
+  <div class="rgrid">
+    <div class="story rv">
+      <small>01 / Our secret recipe</small>
+      <h2>Made with <i>magic.</i></h2>
+      <p>한 마녀가 솥에 과일을 넣고 보글보글 끓여 만들어 낸 특별한 존재들. 각자의 직업과 일상을 가진 이들은 극소수의 VIP에게만 단 하루의 연인이 되어 드립니다.</p>
+      <p>모든 상품은 독립적인 자아와 감정을 지니고 있습니다.</p>
+      <div class="note"><small>Maison quality guarantee</small><h3>A little witchcraft.</h3><p>신선도 보장. 사랑의 지속 시간은 24시간.<br>상품의 변심은 보장하지 않습니다.</p></div>
+    </div>
+    <div class="pot rv" id="pot">
+      <small>Witch’s cauldron</small>
+      <h3>오늘의 과일 끓이기</h3>
+      <p>재료를 최대 3개까지 넣고 휘저어 보세요. 아무것도 안 넣으면 마녀 마음대로.</p>
+      <div class="caul" id="caul"><svg viewBox="0 0 240 210" aria-hidden="true">
+        <path class="steam" d="M80 40q-10-18 4-34M120 34q-12-20 2-34M160 40q-10-18 4-34" fill="none" stroke="#b29a70" stroke-width="3" stroke-linecap="round"/>
+        <ellipse class="liq" cx="120" cy="78" rx="96" ry="22" fill="#8fb36a" stroke="#3e2e24" stroke-width="3" id="liq"/>
+        <g fill="#cfe6a8" stroke="#3e2e24" stroke-width="1.5"><circle class="bub" cx="80" cy="78" r="7"/><circle class="bub" cx="132" cy="74" r="9" style="animation-delay:.7s"/><circle class="bub" cx="165" cy="80" r="6" style="animation-delay:1.3s"/><circle class="bub" cx="108" cy="82" r="5" style="animation-delay:1.8s"/></g>
+        <path d="M22 80q0 100 98 104q98-4 98-104q-40 22-98 22T22 80z" fill="#2e2523" stroke="#14100f" stroke-width="3"/>
+        <path d="M40 104q20 50 60 62" fill="none" stroke="#5a4a44" stroke-width="5" stroke-linecap="round"/>
+        <rect x="14" y="70" width="212" height="16" rx="8" fill="#3d3230" stroke="#14100f" stroke-width="3"/>
+        <path d="M60 180l-12 24M180 180l12 24" stroke="#14100f" stroke-width="8" stroke-linecap="round"/>
+      </svg></div>
+      <div class="picked" id="picked">넣은 재료 없음</div>
+      <div class="chips" id="chips"></div>
+      <button class="cta stir" id="stir">STIR THE POT ✦</button>
+      <div class="res" id="res" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 28px;max-width:900px}
+.ctrl input,.ctrl select,.seg button,.only{border:1px solid #b29a70;background:var(--card);padding:10px 14px;min-height:44px;font-size:16px}
+.ctrl input{flex:1 1 220px}
+.seg{display:flex}.seg button{font-size:13px;letter-spacing:.08em;margin-left:-1px}
+.seg button.on,.only[aria-pressed=true]{background:var(--wineBg);color:#fff;border-color:var(--wineBg)}
+.only{font-size:13px}
+.count{text-align:center;font:italic 18px "Cormorant Garamond",serif;color:var(--soft);margin:-18px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;max-width:1320px;margin:0 auto;perspective:1000px}
+.tile{position:relative;background:color-mix(in srgb,var(--c) 22%,var(--card));border:1px solid color-mix(in srgb,var(--c) 60%,#77644c);padding:10px;cursor:pointer;transition:transform .25s,box-shadow .3s;transform-style:preserve-3d}
+.tile:hover{box-shadow:0 18px 30px #59442b30}
+.tile::before{content:"";position:absolute;inset:5px;border:1px solid #ffffff99;pointer-events:none;z-index:1}
+.brand{text-align:center;font-size:10px;letter-spacing:.16em;padding:6px 0 8px;color:var(--soft)}
+.portrait{aspect-ratio:3/4;position:relative;overflow:hidden;background:radial-gradient(ellipse,light-dark(#fff9eb,#3a2a2b) 10%,color-mix(in srgb,var(--c) 34%,var(--card)));border:1px solid #9d896a66;display:grid;place-items:center}
+.portrait::before{content:"";position:absolute;inset:9px;border:1px solid #a18a6477;border-radius:48% 48% 2px 2px;z-index:2;pointer-events:none}
+.portrait svg{width:78%;height:78%;transition:transform .5s}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:scale .6s}
+.tile:hover .portrait img,.tile:hover .portrait svg{scale:1.07}
+.portrait .tag{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.14em;color:var(--soft);z-index:2}
+.portrait .glint{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff55,transparent 45%);opacity:0;transition:opacity .3s}
+.tile:hover .glint{opacity:1}
+.price{position:absolute;left:4px;top:40px;z-index:4;background:var(--wineBg);color:#fff4e4;font:italic 600 15px "Cormorant Garamond",serif;padding:3px 10px 3px 14px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);rotate:-8deg}
+.heart{position:absolute;top:40px;right:16px;z-index:4;border:1px solid #a18a6477;background:light-dark(#fff9ebdd,#2c1f20dd);border-radius:50%;width:40px;height:40px;color:var(--wine);font-size:20px;line-height:1;transition:scale .2s}
+.heart:active{scale:.85}
+.meta{text-align:center;padding:12px 2px 4px}
+.meta h3{font-size:30px;line-height:1;font-style:italic}
+.meta p{font:15px "Noto Serif KR",serif;margin:6px 0 4px}
+.meta small{font-size:10px;letter-spacing:.1em;color:var(--soft)}
+.barcode{height:13px;width:58px;margin:8px auto 0;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 7px);opacity:.7}
+.none{grid-column:1/-1;text-align:center;padding:40px;color:var(--soft)}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:6px}.meta h3{font-size:22px}.meta p{font-size:13px}.brand{font-size:8px}.heart{width:34px;height:34px;font-size:17px;top:32px;right:10px}.price{top:32px;font-size:13px}}
+</style>
+<section class="sec" id="shop">
+  <div class="head rv"><small>02 / The finest selection</small><h2>Pick your <i>fruit.</i></h2><p>오늘은 어떤 맛의 사랑을 원하시나요?</p></div>
+  <div class="ctrl">
+    <input id="q" type="search" placeholder="이름, 과일, 제작자 검색" aria-label="검색">
+    <select id="cr" aria-label="제작자"><option value="">전체 제작자</option></select>
+    <div class="seg" id="seg"><button data-g="" class="on">ALL</button><button data-g="남성">MALE</button><button data-g="여성">FEMALE</button></div>
+    <button class="only" id="only" aria-pressed="false">✦ 포트레이트 공개만</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.pairing{background:var(--paper2)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1100px;margin:0 auto}
+.pair{border:4px double var(--gold);padding:18px;background:var(--card);text-align:center}
+.cmp{position:relative;aspect-ratio:4/5;overflow:hidden;--x:50%;touch-action:pan-y;border:1px solid var(--gold)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;pointer-events:none}
+.cmp .b{clip-path:inset(0 0 0 var(--x))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 8px #0006;pointer-events:none}
+.cmp .line::after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:#f7f0e2;color:#792e43;display:grid;place-items:center;font:600 18px "DM Sans";border:2px solid #b29a70}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .l,.cmp .r{position:absolute;bottom:12px;background:#f7f0e2e6;color:#44372e;font-size:12px;padding:3px 10px;pointer-events:none}
+.cmp .l{left:12px}.cmp .r{right:12px}
+.pair h3{font-size:clamp(32px,4vw,40px);color:var(--wine);margin:14px 0 2px;font-style:italic}
+.pair p{color:var(--soft);font-size:14px}
+@media(max-width:700px){.pairs{grid-template-columns:1fr}}
+</style>
+<section class="sec pairing" id="pairing">
+  <div class="head rv"><small>03 / Maison recommendation</small><h2>Perfect <i>pairing.</i></h2><p>같은 솥에서 함께 끓은 쌍둥이들. 손잡이를 밀어 비교해 보세요.</p></div>
+  <div class="pairs" id="pairs"></div>
+</section>
+
+<style>
+.shelf{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:44px 18px}
+.jar{border:0;background:none;padding:0 0 14px;display:flex;flex-direction:column;align-items:center;transition:translate .3s;position:relative}
+.jar::after{content:"";position:absolute;left:-10px;right:-10px;bottom:0;height:12px;background:linear-gradient(#a07c55,#7a5a3a);border-radius:2px;box-shadow:0 6px 8px #5a3e2433}
+.jar:hover .glass{translate:0 -6px}.jar:hover .lid{translate:0 -6px}
+.lid{transition:translate .3s;width:62%;height:16px;background:linear-gradient(#a9584a,#792e43);border-radius:4px 4px 2px 2px;position:relative}
+.lid::after{content:"";position:absolute;left:-8%;right:-8%;bottom:-6px;height:8px;background:repeating-linear-gradient(45deg,#f7f0e2 0 6px,#c46a7a 6px 12px);border-radius:2px}
+.glass{width:84%;height:150px;margin-top:4px;border-radius:14px 14px 22px 22px;background:linear-gradient(90deg,#ffffff55,#ffffff11 30%,#ffffff33 70%,#ffffff11);border:2px solid #b29a70aa;position:relative;overflow:hidden;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:3px;padding:10px 8px;transition:translate .3s}
+.glass i{width:24px;height:24px;border-radius:50%;background:var(--c);border:1px solid #0002;box-shadow:inset -3px -3px 0 #0001}
+.lab{position:absolute;left:10%;right:10%;top:22%;background:#f7f0e2;color:#44372e;border:1px solid #b29a70;padding:6px 4px;text-align:center}
+.lab b{display:block;font:600 16px/1.1 "Noto Serif KR",serif}
+.lab span{font-size:9px;letter-spacing:.1em}
+</style>
+<section class="sec" id="makers">
+  <div class="head rv"><small>04 / The pantry</small><h2>Our <i>makers.</i></h2><p>제작자 16명의 잼병 선반. 병을 누르면 그 사람의 과일만 모아 보여 드려요.</p></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<style>
+.diary{background:light-dark(#e8ebd9,#1f241b)}
+.empty{max-width:900px;margin:0 auto;border:1px dashed var(--gold);padding:clamp(40px,7vw,70px) 20px;text-align:center;position:relative;overflow:hidden}
+.empty h3{font-size:clamp(34px,5vw,46px);color:var(--green);font-style:italic}
+.petal{position:absolute;top:-20px;width:14px;height:10px;border-radius:50% 0;background:#d88a9e99;animation:petal 8s linear infinite}
+@keyframes petal{to{translate:30px 380px;rotate:360deg}}
+.dent{max-width:1100px;margin:0 auto 36px;background:var(--card);border:4px double var(--gold);padding:clamp(14px,2.5vw,26px)}
+.dent header{all:unset;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+.dent h3{font-size:clamp(30px,4.4vw,46px);line-height:1.05;color:var(--wine);font-style:italic}
+.dent header span{font-size:13px;color:var(--soft)}
+.dpics{display:grid;grid-template-columns:1.46fr .684fr;gap:10px}
+.dpics button{all:unset;cursor:zoom-in;position:relative;overflow:hidden;border:1px solid var(--gold);display:block}
+.dpics img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s}
+.dpics button:hover img{scale:1.04}
+.dpics button:focus-visible{outline:2px solid var(--wine)}
+.dent .tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.dent .tags button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);background:none;padding:6px 12px 6px 8px;min-height:40px;font-size:14px}
+.dent .tags i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.dent header::after{display:none}
+@media(max-width:640px){.dpics{grid-template-columns:1fr}}
+#lb{width:auto;max-width:96vw;background:transparent;border:0}
+#lb img{display:block;max-width:94vw;max-height:86vh;border:4px double #b29a70}
+#lb .x{position:absolute;right:8px;top:8px}
+footer{background:var(--wineBg);color:#f7f0e2;padding:44px max(5vw,16px) 50px;text-align:center}
+footer .logo{color:#f7f0e2}
+footer p{margin:12px 0}
+</style>
+<section class="sec diary" id="diary">
+  <div class="head rv"><small>05 / Fruit diary</small><h2>Love in <i>season.</i></h2><p>과일들의 일상과 관계성 장면.</p></div>
+  <div id="dlist"></div>
+  <div class="empty" id="petals"><h3>Coming into bloom.</h3><p>새로운 일러스트와 에피소드가 추가될 예정입니다.</p></div>
+</section>
+<footer><div class="logo">Fruit de l’Amour</div><p>28 companions · 16 creators · Made by a witch</p><small>가상의 캐릭터 합작 프로젝트 · 실제 판매 및 결제 없음</small></footer>
+
+<style>
+.tabbar{display:none}
+@media(max-width:860px){
+ body{padding-bottom:68px}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(12px);border-top:1px solid #b29a7088;padding:6px 4px 10px}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;letter-spacing:.06em;color:var(--soft);background:none;border:0;min-height:48px;justify-content:center}
+ .tabbar b{font:italic 600 20px/1 "Cormorant Garamond",serif;color:var(--ink)}
+ .tabbar .on,.tabbar .on b{color:var(--wine)}
+}
+</style>
+<nav class="tabbar" id="tabbar"><a href="#home"><b>M</b>Maison</a><a href="#recipe"><b>♨</b>Recipe</a><a href="#shop"><b>✦</b>Shop</a><a href="#pairing"><b>∞</b>Pairing</a><button id="tabBag"><b>♡</b>Bag</button></nav>
+
+<style>
+dialog{border:4px double var(--gold);background:var(--paper);color:var(--ink);padding:0;width:min(900px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:#38251d99;backdrop-filter:blur(5px)}
+dialog[open]{animation:dlg .4s ease-out}
+@keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.x{position:absolute;right:10px;top:10px;border:1px solid var(--gold);background:var(--paper);z-index:5;font-size:24px;width:44px;height:44px}
+.det{padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;background:color-mix(in srgb,var(--c) 18%,var(--paper))}
+.det h2{font-size:clamp(44px,6vw,58px);color:var(--wine);line-height:1.05;margin:8px 0 14px}
+.det dl{display:grid;grid-template-columns:64px 1fr;gap:10px;border-block:1px solid var(--gold);padding:16px 0;margin:0}
+.det dt{color:var(--soft);font-size:13px}.det dd{margin:0}
+.det .intro{font:17px/1.8 "Noto Serif KR",serif;margin:16px 0}
+.label{border:2px solid var(--ink);padding:10px 12px;font-size:13px;margin:14px 0;background:var(--card)}
+.label b{display:block;font:600 18px "DM Sans";border-bottom:6px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+.label div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #b29a7066;padding:3px 0}
+.label div span:last-child{text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .bagbtn{min-height:48px}
+.pn{display:flex;justify-content:space-between;padding:0 28px 22px;background:color-mix(in srgb,var(--c) 18%,var(--paper))}
+.pn button{border:1px solid var(--gold);background:var(--card);padding:10px 16px;min-height:44px;font-size:13px}
+.rcpt{font:13px/1.7 ui-monospace,Menlo,monospace;background:#fffdf6;color:#44372e;border:1px dashed var(--gold);padding:0 16px;margin-top:14px;max-height:0;overflow:hidden;transition:max-height 1.4s steps(12),padding .3s;white-space:pre-line;mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) 0 0/14px 100%}
+.rcpt.on{max-height:320px;padding:14px 16px 20px}
+@media(max-width:640px){.det{grid-template-columns:1fr;padding:20px}.det .portrait{max-width:280px;width:100%;margin:0 auto}.pn{padding:0 20px 20px}}
+#drawer{position:fixed;inset:0;z-index:60;visibility:hidden}
+#drawer.on{visibility:visible}
+#drawer .bg{position:absolute;inset:0;background:#38251d88;opacity:0;transition:opacity .3s}
+#drawer.on .bg{opacity:1}
+#drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(400px,92vw);background:var(--paper);border-left:4px double var(--gold);padding:24px;overflow:auto;translate:100% 0;transition:translate .4s cubic-bezier(.3,.8,.3,1)}
+#drawer.on aside{translate:0 0}
+#drawer h2{font-size:42px;color:var(--wine);font-style:italic}
+.brow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--gold);padding:12px 0}
+.brow .portrait{width:56px}.brow .portrait .tag,.brow .portrait::before{display:none}
+.brow a{font:15px "Noto Serif KR",serif}.brow a small{display:block;color:var(--soft)}
+.brow button,.dbtn{border:1px solid var(--gold);background:none;padding:6px 12px;min-height:40px}
+.spark{position:fixed;pointer-events:none;z-index:95;font-size:12px;color:#b29a70;animation:spk .9s forwards}
+@keyframes spk{to{translate:0 26px;opacity:0;scale:.3}}
+.fly{position:fixed;pointer-events:none;z-index:96;color:#c4415f;font-size:18px;animation:fly .9s ease-out forwards}
+@keyframes fly{to{translate:var(--dx) var(--dy);opacity:0;scale:1.4}}
+</style>
+<dialog id="dlg" aria-label="상품 상세"><button class="x" id="x" aria-label="닫기">×</button><div id="det"></div></dialog>
+<dialog id="lb" aria-label="일러스트 크게 보기"><button class="x" id="lbx" aria-label="닫기">×</button><img id="lbimg" alt=""></dialog>
+<div id="drawer"><div class="bg" id="dbg"></div><aside aria-label="쇼핑백"><button class="x" id="dx" aria-label="닫기" style="position:static;float:right;margin:0">×</button><small>Your selection</small><h2>Shopping bag.</h2><div id="blist"></div></aside></div>
+
+<script>
+{
+const R=[
+['청포도','Muscat','서유청','아히','#a8c58d','남성','','인플루언서 (팔로워 30만)','관심받기를 좋아하는 여미새. 정작 꼬이는 건 남자뿐이다.','yucheong'],
+['딸기','Strawberry','','코이','#d88a9e','','','','','koi'],
+['리치','Lychee','장리지','에스','#d5a0ae','','','','','liji'],
+['레몬','Lemon','윤라온','지누','#d9c76d','남성',22,'레몬 하이볼 광고 모델','한 모금이면 여름이 되는, 레몬 하이볼의 얼굴.','raon'],
+['거봉','Kyoho','류시우','지누','#a48ac0','남성',25,'향수 모델','입꼬리부터 올라가는, 장난기 있고 생기 있는 쌍둥이 동생.','siu'],
+['거봉','Kyoho','류시원','지누','#8873a0','남성',25,'향수 모델','차분하고 무게감 있는, 성숙한 매력의 쌍둥이 형.','siwon'],
+['배','Pear','','지누','#c5c68c'],
+['석류','Pomegranate','류해','툐비','#c16a7e','남성','','건물주','가는 곳마다 소문을 몰고 다니는 난봉꾼.','ryuhae'],
+['사과','Apple','','툐비','#c16a65'],
+['멜론','Melon','매로나','항야','#a9c78a','남성',18,'','사계절 내내 메로나를 물고 사는 능글맞은 장난꾸러기.','marona'],
+['망고','Mango','매리나','항야','#e4b16c','여성',18,'','몇 분 먼저 태어났다고 누나 대접을 요구하는 당돌한 쌍둥이 누나.','marina'],
+['딸기','Strawberry','','푸니','#b85a71'],['코코넛','Coconut','','푸니','#b5a28d','','','','','coconut'],['살구','Apricot','','푸니','#e2ae8c','','','','','apricot'],
+['무화과','Fig','','빠미','#93748c'],['패션후르츠','Passion Fruit','','마요','#c6a65c'],['블루베리','Blueberry','','리원','#818cb4','','','','','blueberry'],
+['망고스틴','Mangosteen','','거덩','#8f638c','','','','','mangosteen'],['용과','Dragon Fruit','','거덩','#d67fad','','','','','dragonfruit'],['복숭아','Peach','','코르티솔','#e4b1a3'],
+['수박','Watermelon','','려온','#e0707a','여성','','','','watermelon_f'],['수박','Watermelon','','려온','#6f9d72','남성','','','','watermelon_m'],['올리브','Olive','','려온','#92966c'],['블러드 오렌지','Blood Orange','','깡','#c17459'],
+['귤','Mandarin','','깡','#dea268'],['두리안','Durian','','도중이','#b6ad73','','','','','durian'],['아보카도','Avocado','','도중이','#849c67'],['스타프루트','Starfruit','','시엘','#d8c47b']];
+const C=R.map((r,i)=>({id:i+1,fruit:r[0],en:r[1],name:r[2],cr:r[3],c:r[4],g:r[5]||'',age:r[6]||'',job:r[7]||'',intro:r[8]||'',img:r[9]||''}));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const num=c=>String(c.id).padStart(3,'0');
+const label=c=>c.name||`${c.fruit}${c.g?' '+c.g:''} · 준비 중`;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+
+function fruitSvg(c){const col=c.c,e=c.en;let s='';
+ const leaf='<path d="M100 55Q125 10 163 25Q150 60 100 55Z" fill="#718354" stroke="#52623d"/><path d="M100 55L153 30" fill="none" stroke="#52623d"/>';
+ if(['Muscat','Kyoho','Blueberry'].includes(e))s=Array.from({length:12},(_,i)=>{const r=Math.floor(i/3),k=i%3;return `<circle cx="${70+k*30+(r%2)*10}" cy="${70+r*27}" r="20" fill="${col}"/>`}).join('');
+ else if(e==='Strawberry')s=`<path d="M48 75Q65 45 100 66Q140 45 153 78Q160 115 100 171Q40 115 48 75Z" fill="${col}"/>`+Array.from({length:16},(_,i)=>`<ellipse cx="${68+(i%4)*20}" cy="${85+Math.floor(i/4)*17}" rx="2" ry="4" fill="#f8e5ae"/>`).join('');
+ else if(e==='Starfruit')s=`<path d="M100 45L117 85L162 88L129 118L140 165L100 140L60 165L71 118L38 88L83 85Z" fill="${col}"/>`;
+ else{const rx=['Pear','Avocado','Mango','Lemon'].includes(e)?48:65;s=`<ellipse cx="100" cy="110" rx="${rx}" ry="67" fill="${col}"/><ellipse cx="120" cy="126" rx="${rx*.65}" ry="42" fill="#fff2c9"/><ellipse cx="120" cy="126" rx="${rx*.48}" ry="30" fill="${col}" opacity=".7"/>`+Array.from({length:8},(_,i)=>`<path d="M120 126l${(Math.cos(i*Math.PI/4)*rx*.48).toFixed(1)} ${(Math.sin(i*Math.PI/4)*30).toFixed(1)}" stroke="#fff2c9"/>`).join('')}
+ return `<svg viewBox="0 0 200 220" aria-hidden="true"><g stroke="#69553c" stroke-width="1.1" stroke-linejoin="round">${leaf}<path d="M100 65Q90 35 105 18" fill="none" stroke="#52623d" stroke-width="3"/>${s}</g><path d="M35 187Q100 200 165 187" fill="none" stroke="#b29a70"/><text x="100" y="209" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="12" fill="#8a7458">${e}</text></svg>`}
+function portrait(c,lazy=true){return `<div class="portrait" style="--c:${c.c}">${c.img?`<img src="img/${c.img}.webp" alt="${esc(label(c))}"${lazy?' loading="lazy"':''}><span class="glint"></span>`:fruitSvg(c)+'<span class="tag">PORTRAIT COMING SOON</span>'}</div>`}
+
+/* gate */
+const gate=$('#gate');
+let seen=false;try{seen=sessionStorage.getItem('fdlGate')==='1'}catch(_){}
+if(seen)gate.remove();else{document.body.style.overflow='hidden';$('#wax').focus({preventScroll:true})}
+$('#wax').addEventListener('click',()=>{gate.classList.add('open');document.body.style.overflow='';try{sessionStorage.setItem('fdlGate','1')}catch(_){}setTimeout(()=>gate.remove(),1400);countUp()});
+
+/* hero */
+const withImg=C.filter(c=>c.img);
+$('#heroWin').innerHTML=withImg.map((c,i)=>`<img src="img/${c.img}.webp" alt="" class="${i?'':'on'}">`).join('');
+let hi=0;const hImgs=$$('#heroWin img');
+function cap(){const c=withImg[hi];$('#heroCap').innerHTML=`<b>${esc(c.en)}</b><span>N° ${num(c)} · ${esc(c.name||c.fruit+' · by '+c.cr)}</span>`}
+cap();
+if(!RM)setInterval(()=>{hImgs[hi].classList.remove('on');hi=(hi+1)%withImg.length;hImgs[hi].classList.add('on');cap()},3400);
+$('#heroCap').style.cursor='pointer';$('#heroCap').addEventListener('click',()=>openDet(withImg[hi].id));
+const fl=[[52,5,5],[93,58,10],[48,84,17],[30,90,22]];
+$('#floats').innerHTML=fl.map(([x,y,k],i)=>`<div class="float" style="left:${x}%;top:${y}%;animation-delay:${-i*1.7}s">${fruitSvg(C[k])}</div>`).join('');
+function countUp(){$$('[data-n]').forEach(b=>{const n=+b.dataset.n;if(RM){b.textContent=n;return}let t0=null;const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+if(seen)countUp();
+
+/* cauldron */
+const fruits=[...new Map(C.map(c=>[c.fruit,c])).values()];
+let sel=[];
+$('#chips').innerHTML=fruits.map(c=>`<button class="chip" style="--c:${c.c}" data-f="${esc(c.fruit)}" aria-pressed="false"><i></i>${esc(c.fruit)}</button>`).join('');
+function drawPicked(){$('#picked').textContent=sel.length?`넣은 재료: ${sel.join(' · ')}`:'넣은 재료 없음';$$('.chip').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.f)))}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const f=b.dataset.f;
+ if(sel.includes(f))sel=sel.filter(x=>x!==f);else{if(sel.length>=3)sel.shift();sel.push(f);
+  const d=document.createElement('span');d.className='drop';d.style.background=getComputedStyle(b).getPropertyValue('--c');$('#caul').appendChild(d);setTimeout(()=>d.remove(),1000);
+  $('#liq').setAttribute('fill',getComputedStyle(b).getPropertyValue('--c').trim())}
+ drawPicked()});
+$('#stir').addEventListener('click',()=>{const pot=$('#caul');pot.classList.add('brew');$('#stir').disabled=true;$('#res').classList.remove('on');
+ setTimeout(()=>{pot.classList.remove('brew');$('#stir').disabled=false;
+  let pool=sel.length?C.filter(c=>sel.includes(c.fruit)):C;const c=pool[Math.floor(Math.random()*pool.length)];
+  $('#res').innerHTML=`${portrait(c,false)}<div><small>${sel.length?'Brewed for you':'Witch’s whim'} · N° ${num(c)}</small><h4>${esc(c.name||c.en)}</h4><p>${esc(c.fruit)} · by ${esc(c.cr)}${c.name?'':' · 아직 숙성 중'}</p><button data-open="${c.id}">상품 보기 ↗</button> <button id="again">다시 끓이기</button></div>`;
+  $('#res').classList.add('on');$('#again').onclick=()=>{sel=[];drawPicked();$('#res').classList.remove('on');$('#liq').setAttribute('fill','#8fb36a')}},RM?50:1600)});
+
+/* shop */
+let bag=store.get('fruitbag',[]);if(!Array.isArray(bag))bag=[];
+let g='',only=false;
+[...new Set(C.map(c=>c.cr))].forEach(n=>$('#cr').add(new Option(n,n)));
+function render(){const q=$('#q').value.trim().toLowerCase(),cr=$('#cr').value;
+ const list=C.filter(c=>(!g||c.g===g)&&(!cr||c.cr===cr)&&(!only||c.img)&&[c.name,c.fruit,c.cr,c.en,c.job].join(' ').toLowerCase().includes(q));
+ $('#count').textContent=`${list.length} / ${C.length} fruits in our collection`;
+ $('#grid').innerHTML=list.map(c=>`<article class="tile" style="--c:${c.c}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(label(c))} 상세 보기"><div class="brand">FRUIT DE L’AMOUR · N° ${num(c)}</div>${portrait(c)}<span class="price">24H</span><button class="heart" data-heart="${c.id}" aria-label="쇼핑백에 담기" aria-pressed="${bag.includes(c.id)}">${bag.includes(c.id)?'♥':'♡'}</button><div class="meta"><h3>${esc(c.en)}</h3><p>${esc(label(c))}</p><small>by. ${esc(c.cr)} · 24H EDITION</small><div class="barcode"></div></div></article>`).join('')||'<p class="none">찾는 과일이 진열대에 없어요.</p>'}
+$('#q').addEventListener('input',render);$('#cr').addEventListener('change',render);
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;$$('#seg button').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#only').addEventListener('click',()=>{only=!only;$('#only').setAttribute('aria-pressed',only);render()});
+$('#grid').addEventListener('click',e=>{const h=e.target.closest('[data-heart]');if(h){toggle(+h.dataset.heart,h);return}const t=e.target.closest('[data-id]');if(t)openDet(+t.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(t&&e.target===t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDet(+t.dataset.id)}});
+if(matchMedia('(pointer:fine)').matches&&!RM){
+ $('#grid').addEventListener('pointermove',e=>{const t=e.target.closest('.tile');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform=`rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-4px)`;t.style.setProperty('--gx',x*100+'%');t.style.setProperty('--gy',y*100+'%')});
+ $('#grid').addEventListener('pointerout',e=>{const t=e.target.closest('.tile');if(t&&!t.contains(e.relatedTarget))t.style.transform=''});
+ let last=0;addEventListener('pointermove',e=>{const n=performance.now();if(n-last<45)return;last=n;const s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.left=e.clientX+6+'px';s.style.top=e.clientY+6+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)})}
+
+/* bag */
+function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect();for(let i=0;i<7;i++){const s=document.createElement('span');s.className='fly';s.textContent='♥';s.style.left=r.left+r.width/2-8+'px';s.style.top=r.top+'px';const a=Math.PI*(1.1+i*.13);s.style.setProperty('--dx',Math.cos(a)*50+'px');s.style.setProperty('--dy',Math.sin(a)*50+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+function toggle(id,el){const add=!bag.includes(id);bag=add?[...bag,id]:bag.filter(x=>x!==id);store.set('fruitbag',bag);if(add)burst(el);syncBag();render();if($('#dlg').open)syncDetBtn(id);if($('#drawer').classList.contains('on'))drawBag()}
+function syncBag(){$('#bagn').textContent=bag.length;$('#bagbtn').classList.remove('bump');void $('#bagbtn').offsetWidth;$('#bagbtn').classList.add('bump')}
+function drawBag(){const items=bag.map(id=>C[id-1]).filter(Boolean);
+ $('#blist').innerHTML=items.length?items.map(c=>`<div class="brow">${portrait(c)}<a href="#" data-open="${c.id}">${esc(label(c))}<small>${esc(c.en)} · by ${esc(c.cr)}</small></a><button data-rm="${c.id}">삭제</button></div>`).join('')+`<p style="margin-top:18px"><button class="cta" id="checkout">CHECK OUT ♡</button> <button class="dbtn" id="clear">비우기</button></p><div class="rcpt" id="brcpt"></div>`:'<p style="margin-top:24px;color:var(--soft)">아직 담긴 과일이 없습니다.<br>마음에 드는 과일의 ♡를 눌러 보세요.</p>'}
+function openBag(){drawBag();$('#drawer').classList.add('on')}
+function closeBag(){$('#drawer').classList.remove('on')}
+$('#bagbtn').addEventListener('click',openBag);$('#tabBag').addEventListener('click',openBag);$('#dbg').addEventListener('click',closeBag);$('#dx').addEventListener('click',closeBag);
+$('#blist').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){toggle(+r.dataset.rm);return}
+ if(e.target.id==='clear'){bag=[];store.set('fruitbag',bag);syncBag();render();drawBag();return}
+ if(e.target.id==='checkout'){const items=bag.map(id=>C[id-1]);const el=$('#brcpt');el.textContent=`FRUIT DE L’AMOUR — SAMPLE RECEIPT\n${'-'.repeat(28)}\n${items.map(c=>`${label(c)} ·· 24H`).join('\n')}\n${'-'.repeat(28)}\n총 ${items.length}개 · 사랑 ${items.length*24}시간\n결제: 없음 (가상 체험)\n※ 실제 예약은 이루어지지 않습니다.`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}});
+
+/* detail */
+let curId=1;
+function syncDetBtn(id){const b=$('#save');if(b)b.innerHTML=bag.includes(id)?'♥ 담김':'♡ 쇼핑백에 담기'}
+function openDet(id){curId=id;const c=C[id-1];
+ $('#det').innerHTML=`<div class="det" style="--c:${c.c}">${portrait(c,false)}<div><small>Product N° ${num(c)} · ${esc(c.en)}</small><h2>${esc(c.name||c.fruit+(c.g?' '+c.g:''))}</h2>
+ <dl><dt>성별</dt><dd>${esc(c.g||'미정')}</dd><dt>나이</dt><dd>${c.age?esc(c.age)+'세':'미정'}</dd><dt>직업</dt><dd>${esc(c.job||'미정')}</dd><dt>제작</dt><dd>${esc(c.cr)}</dd></dl>
+ <p class="intro">${esc(c.intro||'소개를 숙성하는 중입니다.')}</p>
+ <div class="label"><b>Ingredients</b><div><span>원재료</span><span>${esc(c.fruit)} 100%</span></div><div><span>제조</span><span>마녀의 솥</span></div><div><span>사랑 지속 시간</span><span>24시간</span></div><div><span>보관 방법</span><span>사랑받는 곳</span></div><div><span>주의</span><span>변심은 보장하지 않음</span></div></div>
+ <div class="acts"><button class="cta" id="pick">PICK THIS FRUIT ♡</button><button class="bagbtn" id="save"></button></div><div class="rcpt" id="rcpt"></div></div></div>
+ <div class="pn" style="--c:${c.c}"><button id="pv">‹ 이전 과일</button><button id="nx">다음 과일 ›</button></div>`;
+ syncDetBtn(id);
+ $('#save').onclick=e=>toggle(id,e.currentTarget);
+ $('#pick').onclick=()=>{const el=$('#rcpt');el.textContent=`FRUIT DE L’AMOUR — SAMPLE RECEIPT\n상품: ${c.name||c.fruit} (N° ${num(c)})\n원재료: ${c.fruit}\n이용 기간: 24시간\n결제: 없음 (가상 체험)\n※ 실제 예약은 이루어지지 않습니다.`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')};
+ $('#pv').onclick=()=>openDet(id===1?C.length:id-1);$('#nx').onclick=()=>openDet(id===C.length?1:id+1);
+ const d=$('#dlg');if(!d.open){try{d.showModal()}catch(_){d.setAttribute('open','')}}d.scrollTop=0}
+$('#x').addEventListener('click',()=>$('#dlg').close());
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#pv')?.click();if(e.key==='ArrowRight')$('#nx')?.click()});
+let sx=null;$('#det').addEventListener('pointerdown',e=>{sx=e.clientX});$('#det').addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>60&&!e.target.closest('button'))(dx<0?$('#nx'):$('#pv')).click()});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;e.preventDefault();closeBag();openDet(+o.dataset.open)});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeBag()});
+
+/* pairing */
+const byName=n=>C.find(c=>c.name===n).id;
+const P=[[byName('류시원'),byName('류시우'),'The Grape Twins.','류시원 & 류시우 · 거봉 쌍둥이 형제'],[byName('매리나'),byName('매로나'),'Tropical Duo.','매리나 & 매로나 · 망고·멜론 쌍둥이 남매']];
+$('#pairs').innerHTML=P.map(([a,b,t,d])=>{const A=C[a-1],B=C[b-1];return `<article class="pair rv"><div class="cmp"><img src="img/${A.img}.webp" alt="${esc(A.name)}" loading="lazy"><img class="b" src="img/${B.img}.webp" alt="${esc(B.name)}" loading="lazy"><span class="line"></span><span class="l">${esc(A.name)}</span><span class="r">${esc(B.name)}</span><input type="range" min="0" max="100" value="50" aria-label="${esc(A.name)}와 ${esc(B.name)} 비교"></div><h3>${t}</h3><p>${d}</p><p style="margin-top:10px"><button class="dbtn" data-open="${a}">${esc(A.name)} 보기</button> <button class="dbtn" data-open="${b}">${esc(B.name)} 보기</button></p></article>`}).join('');
+$('#pairs').addEventListener('input',e=>{if(e.target.type==='range')e.target.parentNode.style.setProperty('--x',e.target.value+'%')});
+
+/* makers shelf */
+const makers=[...new Set(C.map(c=>c.cr))];
+$('#shelf').innerHTML=makers.map(m=>{const mine=C.filter(c=>c.cr===m);return `<button class="jar rv" data-mk="${esc(m)}" aria-label="${esc(m)}의 과일 보기"><span class="lid"></span><span class="glass">${mine.map(c=>`<i style="--c:${c.c}"></i>`).join('').repeat(Math.ceil(12/mine.length))}<span class="lab"><b>${esc(m)}</b><span>${mine.length} FRUIT${mine.length>1?'S':''}</span></span></span></button>`}).join('');
+$('#shelf').addEventListener('click',e=>{const j=e.target.closest('[data-mk]');if(!j)return;$('#cr').value=j.dataset.mk;$('#q').value='';render();$('#shop').scrollIntoView({behavior:RM?'auto':'smooth'})});
+
+/* diary */
+const byFruit=f=>C.find(c=>c.fruit===f);
+const D=[{t:'Green grape × Blood orange.',sub:'청포도 서유청 · 블러드 오렌지',who:['청포도','블러드 오렌지'],imgs:[['diary_gb1','청포도와 블러드 오렌지 관계성 일러스트 1'],['diary_gb2','청포도와 블러드 오렌지 관계성 일러스트 2']]}];
+$('#dlist').innerHTML=D.map(e=>`<article class="dent rv"><header><h3>${esc(e.t)}</h3><span>${esc(e.sub)}</span></header><div class="dpics">${e.imgs.map(([f,a])=>`<button data-lb="${f}" aria-label="${esc(a)} 크게 보기"><img src="img/${f}.webp" alt="${esc(a)}" loading="lazy"></button>`).join('')}</div><div class="tags">${e.who.map(f=>{const c=byFruit(f);return `<button data-open="${c.id}" style="--c:${c.c}"><i></i>${esc(c.name||c.fruit)} 상품 보기</button>`}).join('')}</div></article>`).join('');
+$('#dlist').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;$('#lbimg').src=`img/${b.dataset.lb}.webp`;$('#lbimg').alt=b.querySelector('img').alt;try{$('#lb').showModal()}catch(_){$('#lb').setAttribute('open','')}});
+$('#lbx').addEventListener('click',()=>$('#lb').close());$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
+/* diary petals */
+$('#petals').insertAdjacentHTML('beforeend',Array.from({length:10},(_,i)=>`<span class="petal" style="left:${i*10+3}%;animation-delay:${-i*.8}s;animation-duration:${7+i%4}s"></span>`).join(''));
+
+/* reveal, nav, progress */
+document.documentElement.classList.add('rvon');
+function reveal(){const vh=innerHeight||document.documentElement.clientHeight||800;let left=0;$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<vh*.95&&r.bottom>-50)el.classList.add('in');else left++});return left}
+reveal();requestAnimationFrame(reveal);addEventListener('load',reveal);addEventListener('resize',reveal);addEventListener('scroll',reveal,{passive:true});
+try{const rio=new IntersectionObserver(()=>reveal(),{threshold:0});$$('.rv').forEach(el=>rio.observe(el))}catch(_){}
+setTimeout(()=>{if(!$$('.rv.in').length)$$('.rv').forEach(el=>el.classList.add('in'))},1500);
+const navLinks=[...$$('#topnav a'),...$$('#tabbar a')];
+const sio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['home','recipe','shop','pairing','makers','diary'].forEach(id=>sio.observe($('#'+id)));
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=document.documentElement;$('header').style.setProperty('--p',h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight));tick=false})},{passive:true});
+
+$('#bagn').textContent=bag.length;render();drawPicked();
+}
+</script>
+</body>
+</html>
